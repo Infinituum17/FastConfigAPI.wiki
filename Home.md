@@ -58,5 +58,23 @@ maven {
 ```
 Add the mod directly to your `dependencies` block:
 ```gradle
+modApi("infinituum.fastconfigapi:fastconfigapi-fabric:<version>")
+```
+<br/>
+
+## Architectury (common):
+If you are developing an Architectury mod and want to install this mod, you can:
+
+Add my Maven repository to your `repositories` block:
+```gradle
+maven {
+    name = "Infinituum Mod Resources"
+    url = "https://raw.githubusercontent.com/Infinituum17/ModResources/main/maven/"
+}
+```
+Add the mod directly to your `dependencies` block (common):
+```gradle
 modApi("infinituum.fastconfigapi:fastconfigapi-common:<version>")
 ```
+
+For each modloader you're supporting, you can add a specific dependency to this mod (see sections above).
