@@ -28,11 +28,11 @@ maven {
 ```
 Add the mod directly to your `dependencies` block:
 ```gradle
-implementation fg.deobf("infinituum.fastconfigapi:fastconfigapi-forge:<version>")
+api fg.deobf("infinituum.fastconfigapi:fastconfigapi-forge:<version>")
 ```
 Or:
 ```gradle
-implementation fg.deobf("infinituum.fastconfigapi:fastconfigapi-neoforge:<version>")
+api fg.deobf("infinituum.fastconfigapi:fastconfigapi-neoforge:<version>")
 ```
 <br/>
 
@@ -58,5 +58,5 @@ maven {
 ```
 Add the mod directly to your `dependencies` block:
 ```gradle
-modImplementation("infinituum.fastconfigapi:fastconfigapi-common:<version>")
+modApi("infinituum.fastconfigapi:fastconfigapi-common:<version>")
 ```
