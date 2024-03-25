@@ -6,7 +6,7 @@ This wiki is used to show the main utilities and features of this API. If you wo
 
 Based on your development environment you can install this mod in different ways:
 
-## Forge-Only/NeoForge-Only environments:
+## Forge-Only/NeoForge-Only environments
 If you are developing a Forge/NeoForge mod and want install this mod, you can:
 
 Add it through [curse-maven](https://www.cursemaven.com/) to your `dependencies` block:
@@ -36,7 +36,7 @@ api fg.deobf("infinituum.fastconfigapi:fastconfigapi-neoforge:<version>")
 ```
 <br/>
 
-## Fabric-Only environment:
+## Fabric-Only environment
 If you are developing a Fabric mod and want to install this mod, you can:
 
 Add it through [curse-maven](https://www.cursemaven.com/) to your `dependencies` block:
@@ -62,7 +62,7 @@ modApi("infinituum.fastconfigapi:fastconfigapi-fabric:<version>")
 ```
 <br/>
 
-## Architectury (common):
+## Architectury (common)
 If you are developing an Architectury mod and want to install this mod, you can:
 
 Add my Maven repository to your `repositories` block:
