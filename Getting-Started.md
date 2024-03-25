@@ -2,7 +2,7 @@
 
 To get started with Fast Config API, you need to create an instance of the class `FastConfig` during your mod's initialization.
 
-Here are two examples of what you can do:
+Here are examples of how you should implement it:
 - Fabric: 
   ```java
   public class MyMod implements ModInitializer {
