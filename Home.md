@@ -77,4 +77,4 @@ Add the mod directly to your `dependencies` block (common):
 modApi("infinituum.fastconfigapi:fastconfigapi-common:<version>")
 ```
 
-For each modloader you're supporting, you can add a specific dependency to this mod (see sections above).
+Then, for each Modloader you're supporting, you have to add a specific dependency to this mod (see sections above).
