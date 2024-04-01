@@ -28,3 +28,9 @@ FastConfig config = new FastConfig(configPath, "mymod-subdirectory");
 
 By initializing your class like this, you will get access to the main directory of configs (`configPath`), but also to the subdirectory (every missing directory is created when the constructor is called).
 
+## What is a Fast Config object?
+
+A `FastConfig` object represents a directory that you can manipulate to make, delete or modify configs. Every Fast Config is strictly linked to the directory that we passed in when we initialized the object (and also the sub-directory, if we passed in a name).
+
+## Fast Config usage
+
