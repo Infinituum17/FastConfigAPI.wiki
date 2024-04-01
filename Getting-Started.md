@@ -33,10 +33,14 @@ By initializing our class like this, we'll get access to the main directory of c
 A `FastConfig` object represents a directory that we can manipulate to make, delete or modify configs. Every Fast Config is strictly linked to the directory that we passed in when we initialized the object (and also the subdirectory, if we passed in a name).
 
 ## Usage
+
+### Getting a Fast Config File
+We can get a Fast Config File by calling the method `config.getConfigFile(MyConfig.class)`. This will return a config file based on the class that we passed in. See [Creating a Config file](https://github.com/Infinituum17/FastConfigAPI/wiki/Getting-Started#creating-a-config-file) section for more info on how to create a Config class that is accepted as a parameter by this method.
+
 ### Creating a subdirectory after initialization
 If we've already initialized the config without specifying a subdirectory, we can create a subdirectory using the method `config.createSubDirConfig("mymod-subdirectory")`.
 
-### Getting a Fast Config File
-We can get a Fast Config File by calling the method `config.getConfigFile(MyConfig.class)`. This will return a config file based on the class that we passed in. See 
+### Get the subdirectory's FastConfigFile
+If we initialized the FastConfig object or we've created a subdirectory later (See [Creating a subdirectory after initialization]()) we can get a Fast Config File associated with the subdirectory by using the method `config.getSubDirConfig()`.
 
 # Creating a Config file
