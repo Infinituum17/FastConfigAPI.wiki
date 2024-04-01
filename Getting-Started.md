@@ -41,6 +41,6 @@ We can get a Fast Config File by calling the method `config.getConfigFile(MyConf
 If we've already initialized the config without specifying a subdirectory, we can create a subdirectory using the method `config.createSubDirConfig("mymod-subdirectory")`.
 
 ### Get the subdirectory's FastConfigFile
-If we initialized the FastConfig object or we've created a subdirectory later (See [Creating a subdirectory after initialization]()) we can get a Fast Config File associated with the subdirectory by using the method `config.getSubDirConfig()`.
+If we initialized the FastConfig object or we've created a subdirectory later (See [Creating a subdirectory after initialization](https://github.com/Infinituum17/FastConfigAPI/wiki/Getting-Started#creating-a-subdirectory-after-initialization)) we can get a Fast Config File associated with the subdirectory by using the method `config.getSubDirConfig()`.
 
 # Creating a Config file
