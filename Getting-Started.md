@@ -38,3 +38,5 @@ If we've already initialized the config without specifying a subdirectory, we ca
 
 ### Getting a Fast Config File
 We can get a Fast Config File by calling the method `config.getConfigFile(MyConfig.class)`. This will return a config file based on the class that we passed in. See 
+
+# Creating a Config file
