@@ -44,3 +44,20 @@ If we've already initialized the config without specifying a subdirectory, we ca
 If we initialized the FastConfig object or we've created a subdirectory later (See [Creating a subdirectory after initialization](https://github.com/Infinituum17/FastConfigAPI/wiki/Getting-Started#creating-a-subdirectory-after-initialization)) we can get a Fast Config File associated with the subdirectory by using the method `config.getSubDirConfig()`.
 
 # Creating a Config file
+
+Creating a valid config file is simple: we need to create a class that has 2 constructors and all config fields as attributes of the class.
+
+For example:
+```java
+class MyConfig {
+    public int ticks = 100;
+    private String playerName = "Infinituum17";
+    /* ... */
+
+    public MyConfig() {}
+    public MyConfig(int ticks, String playerName) {
+        this.ticks = ticks;
+        this.playerName = playerName;
+    }
+}
+```
