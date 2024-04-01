@@ -1,6 +1,6 @@
 # Creating a Fast Config
 
-To get started with Fast Config API, you need to create an instance of the `FastConfig` class during your mod's initialization.
+To get started with Fast Config API, we need to create an instance of the `FastConfig` class during your mod's initialization.
 
 Let's start by defining a variable `configPath` that will contain the path of Minecraft's config directory:
 - Fabric: 
@@ -26,11 +26,15 @@ The `FastConfig` class' constructor could also accept another parameter, a `subD
 FastConfig config = new FastConfig(configPath, "mymod-subdirectory");
 ```
 
-By initializing your class like this, you will get access to the main directory of configs (`configPath`), but also to the subdirectory (every missing directory is created when the constructor is called).
+By initializing our class like this, we'll get access to the main directory of configs (`configPath`), but also to the subdirectory (every missing directory is created when the constructor is called).
 
 ## What is a Fast Config object?
 
-A `FastConfig` object represents a directory that you can manipulate to make, delete or modify configs. Every Fast Config is strictly linked to the directory that we passed in when we initialized the object (and also the sub-directory, if we passed in a name).
+A `FastConfig` object represents a directory that we can manipulate to make, delete or modify configs. Every Fast Config is strictly linked to the directory that we passed in when we initialized the object (and also the subdirectory, if we passed in a name).
 
-## Fast Config usage
+## Usage
+### Creating a subdirectory after initialization
+If we've already initialized the config without specifying a subdirectory, we can create a subdirectory using the method `config.createSubDirConfig("mymod-subdirectory")`.
 
+### Getting a Fast Config File
+We can get a Fast Config File by calling the method `config.getConfigFile(MyConfig.class)`. This will return a config file based on the class that we passed in. See 
