@@ -45,7 +45,7 @@ If we initialized the FastConfig object or we've created a subdirectory later (S
 
 # Creating a Config file
 
-Creating a valid config file is simple: we need to create a class that has 2 constructors and all config fields as attributes of the class.
+Creating a valid config file is simple: we need to create a class that has an empty constructor and all config fields as attributes of the class.
 
 For example:
 ```java
@@ -55,9 +55,7 @@ class MyConfig {
     /* ... */
 
     public MyConfig() {}
-    public MyConfig(int ticks, String playerName) {
-        this.ticks = ticks;
-        this.playerName = playerName;
-    }
 }
 ```
+
+This class will be converted to Json and used as a Config object that we can interact with.
