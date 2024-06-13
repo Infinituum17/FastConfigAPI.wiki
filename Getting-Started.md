@@ -21,12 +21,12 @@ Next we can use this path to define a FastConfig:
 FastConfig config = new FastConfig(configPath);
 ```
 
-The `FastConfig` class' constructor could also accept another parameter, a `subDirectoryName`:
+The `FastConfig` class' constructor can also accept another parameter, a `subDirectoryName`:
 ```java
 FastConfig config = new FastConfig(configPath, "mymod-subdirectory");
 ```
 
-By initializing our class like this, we'll get access to the main directory of configs (`configPath`), but also to the subdirectory (every missing directory is created when the constructor is called).
+By initializing our class like this, we'll get access to the main config directory (`configPath`), but also to the subdirectory (every missing directory is created when the constructor is called).
 
 ## What is a Fast Config object?
 
@@ -41,21 +41,25 @@ We can get a Fast Config File by calling the method `config.getConfigFile(MyConf
 If we've already initialized the config without specifying a subdirectory, we can create a subdirectory using the method `config.createSubDirConfig("mymod-subdirectory")`.
 
 ### Get the subdirectory's FastConfigFile
-If we initialized the FastConfig object or we've created a subdirectory later (See [Creating a subdirectory after initialization](https://github.com/Infinituum17/FastConfigAPI/wiki/Getting-Started#creating-a-subdirectory-after-initialization)) we can get a Fast Config File associated with the subdirectory by using the method `config.getSubDirConfig()`.
+If we've initialized the FastConfig object or we've created a subdirectory during runtime (See [Creating a subdirectory after initialization](https://github.com/Infinituum17/FastConfigAPI/wiki/Getting-Started#creating-a-subdirectory-after-initialization)) we can get a Fast Config File associated with the subdirectory by using the method `config.getSubDirConfig()`.
 
 # Creating a Config file
 
-Creating a valid config file is simple: we need to create a class that has an empty constructor and all config fields as attributes of the class.
+Creating a valid config file is simple: we just need to create a simple Java class and the API will do all the rest!
 
 For example:
 ```java
 class MyConfig {
-    public int ticks = 100;
-    private String playerName = "Infinituum17";
-    /* ... */
-
-    public MyConfig() {}
+    public int ticks = ...;
+    private String playerName = ...;
+    private transient UUID playerUUID = ...; // This will not be saved to the config file
 }
 ```
 
 This class will be converted to Json and used as a Config object that we can interact with.
+
+## Attribute / Field options
+
+When creating a Config's Java class, all attributes' access types are valid (`public`, `private`, `protected`) as well as all other modifiers (`static`, `final`, ...).
+
+If you want to prevent a field from being added to the Config file, you just have to add the keyword `transient` in front of it
