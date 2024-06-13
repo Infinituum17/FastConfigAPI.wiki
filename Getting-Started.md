@@ -58,7 +58,7 @@ class MyConfig {
 
 This class will be converted to Json and used as a Config object that we can interact with.
 
-## Attribute / Field options
+### Attribute / Field options
 
 When creating a Config's Java class, all attributes' access types are valid (`public`, `private`, `protected`) as well as all other modifiers (`static`, `final`, ...).
 
