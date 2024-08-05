@@ -9,7 +9,7 @@ Let's start by defining a variable `configPath` that will contain the path of Mi
   ```
 - Forge:
   ```java
-  Path configPath = FMLPaths.GAMEDIR.get().resolve(FMLConfig.defaultConfigPath());
+  Path configPath = FMLPaths.CONFIGDIR.get());
   ```
 - Architectury API:
   ```java
