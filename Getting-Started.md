@@ -1,6 +1,6 @@
 If you haven't already included the mod in your project, check out the [Installation](https://github.com/Infinituum17/FastConfigAPI/wiki#installation) section.
 
-## Creating a Fast Config
+# Creating a Fast Config
 
 To create a Fast Config you simply annotate the class you're using as a [template](#template-classes) with the [@FastConfig](https://github.com/Infinituum17/FastConfigAPI/blob/main/common/src/main/java/infinituum/fastconfigapi/api/annotations/FastConfig.java) annotation.
 
@@ -8,11 +8,11 @@ Thanks to the Forge/NeoForge Modloading API and [Void Lib](https://github.com/In
 
 Now, if you start your game, you'll notice that a file will be automatically created inside the corresponding `config` directory!
 
-## Customizing your Fast Config
+# Customizing your Fast Config
 
 There are many options that you can use to customize your config:
 
-### Defining a config file name
+## Defining a config file name
 
 __By default__, if you don't specify this option, the [template class](#template-classes)' name (converted to snake case) will be used as the config file's name.
 
@@ -22,7 +22,7 @@ To define a different name you can use the `fileName` option of the @FastConfig 
 @FastConfig(fileName = "my-config") // Now the config file's name will be 'my-config'
 ```
 
-### Choosing a different file extension (serializer)
+## Choosing a different file extension (serializer)
 
 __By default__, if you don't specify this option, the platform-specific serializer will be used:
 
@@ -38,7 +38,7 @@ To define a different serializer you can use the `serializer` option of the @Fas
 @FastConfig(serializer = JSONSerializer.class) // Now the config file's extension will be '.json'
 ```
 
-### Choosing a specific side
+## Choosing a specific side
 
 __By default__, if you don't specify this option, the config will be available on the COMMON side (both client and server).
 
@@ -49,7 +49,7 @@ To define a different side on which the config will be available, you can use th
 @FastConfig(side = FastConfig.Side.CLIENT) // Now the config will be only available on the client side
 ```
 
-### Defining a custom subdirectory
+## Defining a custom subdirectory
 
 __By default__, if you don't specify this option, the config will not have a custom subdirectory.
 
@@ -58,7 +58,7 @@ To define a custom subdirectory you can use the `subdirectory` option of the @Fa
 @FastConfig(subdirectory = "mymod") // The config file will now be stored in the 'mymod' subdirectory of the main config directory.
 ```
 
-### Choosing a specific loader
+## Choosing a specific loader
 
 Check out [this](#loaders) section to learn about loaders.
 
@@ -69,23 +69,23 @@ To define a custom loader you can use the `loader` option of the @FastConfig ann
 @FastConfig(loader = @Loader(...)) // The config file will use our custom loader...
 ```
 
-## Loaders
+# Loaders
 
 Loaders are custom annotations' values used to define a specific way to load the config file **initially**.
 
 These are the available loader types and their purpose:
 
-### Default loader
+## Default loader
 
 The `DEFAULT` loader will be used when no other loader is defined: it loads data from the [template class](#template-classes)' fields default values and writes it to disk.
 
 This loader will also be used when another type of loader doesn't work properly or as expected.
 
-### URL loader
+## URL loader
 
 The `URL` loader is used to load data from (almost) any website: it automatically creates and sends a GET request to a specified URL and loads the class with the contents of the response.
 
-#### Limitations
+### Limitations
 
 For safety purposes there are some limitations on which websites we can send the GET request to and also some time limitations:
 - Only domains that have the `https://` protocol can be used;
@@ -93,18 +93,9 @@ For safety purposes there are some limitations on which websites we can send the
 
 ---
 
-### Choosing a custom Loader
-
-__By default__, if you don't specify this option, any config will use the DEFAULT loader.
-
-When defining a @FastConfig annotation, the field `loader` can be set to a custom loader:
-```java
-@FastConfig(loader = @Loader(...)) // The config file will use our custom loader...
-```
-
 The @Loader annotation has some options:
 
-#### Choosing a loader type
+### Choosing a loader type
 
 __By default__, if you don't specify this option, any config will use the DEFAULT type.
 
@@ -113,7 +104,7 @@ To choose a custom type you can use the `type` option of the @Loader annotation:
 @Loader(type = Loader.Type.URL) // The loader will use the URL type
 ```
 
-#### Silently fail option
+### Silently fail option
 
 __By default__, if you don't specify this option, any config will report every failure during config loading.
 
@@ -122,7 +113,7 @@ To suppress all messages of incoming failures during loading the `silentlyFail` 
 @Loader(silentlyFail = true) // The loader will silently fail in case of any error
 ```
 
-#### Specifying a target
+### Specifying a target
 
 __By default__, the DEFAULT type will not check this field. This is an option mainly used with custom Loaders.
 
@@ -131,7 +122,7 @@ The `Loader.Type.URL` uses this field to define the endpoint to which the reques
 @Loader(type = Loader.Type.URL, target = "https://raw.githubusercontent.com/...")
 ```
 
-#### Specifying a deserializer
+### Specifying a deserializer
 
 __By default__, if you don't specify this option, the loaded content will be parsed with the defined serializer (see [this section](#choosing-a-different-file-extension-serializer)) or with the default platform serializer.
 
@@ -159,7 +150,7 @@ In our case:
 
 This will tell the loader that the downloaded file should **initially** be parsed with `JSONSerializer`, after which the deserializer value will be overwritten by the serializer value (so that writing / reading from disk is done with the correct serializer).
 
-## Template classes
+# Template classes
 
 A template class is simply a class that should have some default values set for each field it defines and also specifies all the needed methods used generally to interact with it.
 
@@ -184,7 +175,7 @@ class MyConfig {
 }
 ```
 
-### Excluding fields from serialization
+## Excluding fields from serialization
 
 To exclude a field from being serialized you should use the `transient` keyword.
 
