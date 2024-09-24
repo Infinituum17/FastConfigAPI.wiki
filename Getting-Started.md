@@ -1,5 +1,3 @@
-# Getting Started
-
 If you haven't already included the mod in your project, check out the [Installation](https://github.com/Infinituum17/FastConfigAPI/wiki#installation) section.
 
 ## Creating a Fast Config
