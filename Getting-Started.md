@@ -104,6 +104,8 @@ To choose a custom type you can use the `type` option of the @Loader annotation:
 @Loader(type = Loader.Type.URL) // The loader will use the URL type
 ```
 
+---
+
 ### Silently fail option
 
 __By default__, if you don't specify this option, any config will report every failure during config loading.
@@ -113,6 +115,8 @@ To suppress all messages of incoming failures during loading the `silentlyFail` 
 @Loader(silentlyFail = true) // The loader will silently fail in case of any error
 ```
 
+---
+
 ### Specifying a target
 
 __By default__, the DEFAULT type will not check this field. This is an option mainly used with custom Loaders.
@@ -121,6 +125,8 @@ The `Loader.Type.URL` uses this field to define the endpoint to which the reques
 ```java
 @Loader(type = Loader.Type.URL, target = "https://raw.githubusercontent.com/...")
 ```
+
+---
 
 ### Specifying a deserializer
 
@@ -149,6 +155,8 @@ In our case:
 ```
 
 This will tell the loader that the downloaded file should **initially** be parsed with `JSONSerializer`, after which the deserializer value will be overwritten by the serializer value (so that writing / reading from disk is done with the correct serializer).
+
+---
 
 # Template classes
 
